@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Segunda Guerra — História Interativa</title>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <div class="stage" id="stage" aria-live="polite">
+    <div class="topbar">
+      <div class="title">Segunda Guerra Mundial — História Interativa</div>
+      <div class="progress" aria-label="progresso"><span id="progressFill"></span></div>
+    </div>
+
+    <div class="scene-bg" id="sceneBg"></div>
+    <div class="scene-overlay">
+      <div class="grain"></div>
+    </div>
+
+    <div class="character left" id="charLeft" role="img" aria-label="Personagem à esquerda"></div>
+    <div class="character right" id="charRight" role="img" aria-label="Personagem à direita"></div>
+
+    <div class="dialogue" aria-label="caixa de diálogo">
+      <div class="nameplate">
+        <span class="name-dot"></span>
+        <span id="speaker">Narrador</span>
+      </div>
+      <div class="text" id="text"></div>
+    </div>
+    <button id="muteBtn" title="Ativar/Desativar Música" aria-label="Ativar ou desativar música">🔊</button>
+    <div class="controls">
+      <button class="btn" id="btnPrev" title="Voltar (←)" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="btn" id="btnNext" title="Avançar (→)" aria-label="Avançar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    
+  </div>
+  <!--------------QUIZ-------------->
+  <div class="quiz-backdrop" id="quiz">
+    <div class="quiz-panel">
+      <h2>Quiz — O que você lembrou?</h2>
+      <p>Responda para concluir a experiência.</p>
+
+      <fieldset class="q" data-q="0">
+        <legend>1) Em que ano começou oficialmente a Segunda Guerra Mundial na Europa?</legend>
+        <label><input type="radio" name="q0" value="1941">1941</label>
+        <label><input type="radio" name="q0" value="1939">1939</label>
+        <label><input type="radio" name="q0" value="1945">1945</label>
+      </fieldset>
+
+      <fieldset class="q" data-q="1">
+        <legend>2) Qual evento marcou a entrada direta dos EUA na guerra?</legend>
+        <label><input type="radio" name="q1" value="Batalha Stalingrado">Batalha de Stalingrado</label>
+        <label><input type="radio" name="q1" value="Dia D">Dia D</label>
+        <label><input type="radio" name="q1" value="Pearl Harbor">Ataque a Pearl Harbor</label>
+      </fieldset>
+
+      <fieldset class="q" data-q="2">
+        <legend>3) Qual foi o resultado do Dia D (6 de junho de 1944)?</legend>
+        <label><input type="radio" name="q2" value="Rendição japonesa">Rendição do Japão</label>
+        <label><input type="radio" name="q2" value="Ataque químico">Emprego de armas químicas em massa</label>
+        <label><input type="radio" name="q2" value="Desembarque na Normandia">Desembarque aliado na Normandia e abertura de frente ocidental</label>
+      </fieldset>
+
+      <div class="quiz-actions">
+        <button class="pill" id="quizClose">Fechar</button>
+        <button class="pill" id="quizSubmit">Conferir</button>
+      </div>
+      <!-- NOVO: Área do resultado com scroll -->
+      <div id="quizResult" class="quiz-result-scroll"></div>
+      
+    </div>
+  </div>
+  
+  <!--------------FEEDBACK CORRIGIDO-------------->
+  <section id="feedback">
+    <h2>Deixe sua opinião</h2>
+    <form id="feedbackForm">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" rows="4" placeholder="Sua opinião sobre a experiência..." required></textarea>
+
+      <!-- NOVO: Botões organizados -->
+      <div class="form-actions">
+        <button type="submit" class="pull">Enviar Feedback</button>
+        <button type="button" id="voltarInicio" class="pull_btn-success">🔄 Voltar ao Início</button>
+        <button type="button" id="limparFeedbacks" class="pull_btn-danger">🗑️ Limpar Registros</button>
+      </div>
+    </form>
+    <p id="feedbackMsg"></p>
+
+    <!--------------RELATORIO MELHORADO-------------->
+    <section id="relatorio">
+      <h2>
+        Relatório de Feedbacks 
+        <span id="feedbackCount" class="feedback-counter">(0 registros)</span>
+      </h2>
+      <div id="feedbackList"></div>
+    </section>
+  </section>
+
+  <script src="static/js/script.js"></script>
+</body>
+</html>
